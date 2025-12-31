@@ -33,43 +33,39 @@ type UrkArg =
   | [<AltCommandLine("-S")>] Sandbox
   | [<AltCommandLine("-t")>] Lint                of LintMode
   | [<AltCommandLine("-V")>] Version
+  | [<MainCommand; Last>]    InputFile           of string
   with
     interface IArgParserTemplate with
       member this.Usage =
         match this with
-         | File _                 -> ""
-         | Field_Separator _      -> ""
-         | Assign _               -> ""
-         | Characters_As_Bytes    -> ""
-         | Traditional            -> ""
-         | Copyright              -> ""
-         | Dump_Variables _       -> ""
-         | Debug _                -> ""
-         | Source _               -> ""
-         | Exec _                 -> ""
-         | Gen_Pot                -> ""
-         | Include _              -> ""
-         | Load _                 -> ""
-         | Bignum                 -> ""
-         | Use_Ic_Numeric         -> ""
-         | Non_Decimal_Data       -> ""
-         | Pretty_Print _         -> ""
-         | Optimize               -> ""
-         | Profile _              -> ""
-         | Posix                  -> ""
-         | Re_Interval            -> ""
-         | Sandbox                -> ""
-         | Lint _                 -> ""
-         | Version                -> ""
+         | File _                 -> "Program text is read from the file."
+         | Field_Separator _      -> "Use for the input field separator."
+         | Assign _               -> "Assign the value val to the variable var."
+         | Characters_As_Bytes    -> "Treat all input data as single-byte characters."
+         | Traditional            -> "Run in compatibility mode."
+         | Copyright              -> "Print the short version of the GNU copyright information message."
+         | Dump_Variables _       -> "Print a sorted list of global variables."
+         | Debug _                -> "Enable debugging options."
+         | Source _               -> "Program text is read from source."
+         | Exec _                 -> "Program text is read from exec."
+         | Gen_Pot                -> "Generate a .pot file."
+         | Include _              -> "Process the source file as if it were included."
+         | Load _                 -> "Load a library."
+         | Bignum                 -> "Force arbitrary-precision arithmetic."
+         | Use_Ic_Numeric         -> "Use LC_NUMERIC to parse input data."
+         | Non_Decimal_Data       -> "Recognize octal and hexadecimal values in input data."
+         | Pretty_Print _         -> "Output a pretty printed version of the program."
+         | Optimize               -> "Enable optimizations."
+         | Profile _              -> "Enable profiling."
+         | Posix                  -> "Turn on POSIX compatibility."
+         | Re_Interval            -> "Enable interval expressions in regex."
+         | Sandbox                -> "Disable system() and command pipes."
+         | Lint _                 -> "Warn about dubious or non-portable constructs."
+         | Version                -> "Print version information."
+         | InputFile _            -> "Input Excel file to process."
 
 let create_parser () =
   ArgumentParser.Create<UrkArg>()
-
-let parsed_args_or_exception (parser : ArgumentParser<UrkArg>) (args : string[]) =
-  try
-    let args   = args |> Seq.skip 1 |> Array.ofSeq in
-    Choice1Of2( parser.Parse( args ) )
-  with | ex -> Choice2Of2( ex )
 
 let print_line (text : string) =
   Console.WriteLine( text )
